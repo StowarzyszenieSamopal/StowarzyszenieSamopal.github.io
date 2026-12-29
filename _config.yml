@@ -1,4 +1,5 @@
-remote_theme: chrisbobbe/jekyll-theme-prologue
+theme: jekyll-theme-prologue
+#remote_theme: chrisbobbe/jekyll-theme-prologue
 title: Stowarzyszenie Samopał
 description: Tanie sianie na śniadanie!
 subtitle: Tanie sianie na śniadanie !
@@ -29,3 +30,4 @@ dribbble_url:
 # Google Analytics Tracking ID goes here:
 google_analytics:
 encoding: UTF-8
+collections: [sections]
