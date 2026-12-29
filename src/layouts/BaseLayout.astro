@@ -1,0 +1,146 @@
+---
+import '../styles/global.css';
+import StatListCopy from '../components/StatListCopy.astro';
+
+interface Props {
+	title: string;
+	description?: string;
+	ogImage?: string;
+}
+
+const {
+	title,
+	description = 'Stowarzyszenie Samopał — strzelectwo po kosztach, imprezy firmowe, darowizny. Olkusz i okolice.',
+	ogImage = '/logo.png',
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://samopal.pl');
+const canonical = new URL(Astro.url.pathname, site).href;
+const pageTitle = title.includes('Samopał') ? title : `${title} · Samopał`;
+const absoluteOgImage = new URL(ogImage, site).href;
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
+
+const sameAs = [
+	'https://t.me/StowarzyszenieSamopal',
+	'https://www.youtube.com/channel/UCsv7C8jWdDmfJfafaTEkuDg',
+	'https://twitter.com/Samopal_pl',
+	'https://fb.me/StowarzyszenieSamopal',
+	'https://www.instagram.com/stowarzyszeniesamopal',
+	'https://pl.pinterest.com/sssamopal',
+	'https://zrzutka.pl/z/samopal-pl',
+];
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': ['Organization', 'NGO'],
+			'@id': 'https://samopal.pl/#organization',
+			name: 'Stowarzyszenie Samopał',
+			alternateName: 'Samopał',
+			url: 'https://samopal.pl/',
+			logo: {
+				'@type': 'ImageObject',
+				url: 'https://samopal.pl/logo.png',
+			},
+			email: 'kontakt@samopal.pl',
+			address: {
+				'@type': 'PostalAddress',
+				addressLocality: 'Olkusz',
+				addressCountry: 'PL',
+			},
+			identifier: [
+				{ '@type': 'PropertyValue', name: 'KRS', value: '0000833795' },
+				{ '@type': 'PropertyValue', name: 'NIP', value: '6372209768' },
+				{ '@type': 'PropertyValue', name: 'REGON', value: '385815123' },
+			],
+			sameAs,
+		},
+		{
+			'@type': 'WebSite',
+			'@id': 'https://samopal.pl/#website',
+			url: 'https://samopal.pl/',
+			name: 'Samopał',
+			description:
+				'Stowarzyszenie Samopał — strzelectwo po kosztach, imprezy firmowe, darowizny. Olkusz i okolice.',
+			inLanguage: 'pl-PL',
+			publisher: { '@id': 'https://samopal.pl/#organization' },
+		},
+		{
+			'@type': isHome ? ['WebPage', 'CollectionPage'] : 'WebPage',
+			'@id': `${canonical}#webpage`,
+			url: canonical,
+			name: pageTitle,
+			description,
+			isPartOf: { '@id': 'https://samopal.pl/#website' },
+			about: { '@id': 'https://samopal.pl/#organization' },
+			inLanguage: 'pl-PL',
+		},
+	],
+};
+---
+
+<!doctype html>
+<html lang="pl">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="author" content="Samopał" />
+		<meta name="robots" content="index, follow" />
+		<meta name="theme-color" content="#151618" />
+		<meta name="generator" content={Astro.generator} />
+		<meta
+			name="google-site-verification"
+			content="3msKkNsno0tjXTv91S-8EUG-gT_Fv34TPDjz5XAWjMk"
+		/>
+
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" type="image/png" href="/logo.png" />
+		<link rel="apple-touch-icon" href="/logo.png" />
+
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={absoluteOgImage} />
+		<meta property="og:locale" content="pl_PL" />
+		<meta property="og:site_name" content="Samopał" />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={absoluteOgImage} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<title>{pageTitle}</title>
+
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-161527395-1"></script>
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag('js', new Date());
+			gtag('config', 'UA-161527395-1');
+		</script>
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Przejdź do treści</a>
+		<div class="site-shell">
+			<slot name="header" />
+			<main id="main">
+				<slot />
+			</main>
+			<slot name="footer" />
+		</div>
+		<StatListCopy />
+	</body>
+</html>

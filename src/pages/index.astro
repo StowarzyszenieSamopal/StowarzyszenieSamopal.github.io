@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+	title="Samopał — strzelectwo, imprezy firmowe, non-profit"
+	description="Stowarzyszenie Samopał z Olkusza: imprezy strzeleckie dla firm (Olkusz, Kraków i okolice), treningi po kosztach, darowizny. Non-profit bez komercyjnego cwaniactwa."
+>
+	<Header slot="header" />
+
+	<section class="hero">
+		<div class="wrap">
+			<div class="hero-brand">
+				<img src="/logo.png" alt="" width="112" height="112" />
+				<span class="brand-word">Samopał</span>
+			</div>
+			<p class="eyebrow">Stowarzyszenie · Olkusz</p>
+			<h1>Strzelamy po&nbsp;kosztach. Firmom też.</h1>
+			<p class="lede">
+				Strzelectwo nie jest tanie, ale za to nieniebezpieczne :) <br>
+				Naprawdę: non-profit, imprezy strzeleckie dla firm i hobby bez
+				komercyjnego cwaniactwa.
+			</p>
+			<div class="btn-row">
+				<a class="btn btn-primary" href="/imprezy-firmowe">Impreza dla firmy</a>
+				<a class="btn btn-ghost" href="/darowizny">Wesprzyj darowizną</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap split split-2">
+			<div class="section-head prose">
+				<h2>Kim jesteśmy (w skrócie)</h2>
+				<p>
+					Olkuskie stowarzyszenie strzeleckie. Ułatwiamy dostęp do strzelectwa,
+					tnąc koszty wszędzie, gdzie się da. Żyjemy z darowizn, nie z marży.
+				</p>
+				<p>
+					<a href="/o-nas">Więcej o nas →</a>
+				</p>
+			</div>
+			<ul class="stat-list">
+				<li>
+					<span>Forma</span>
+					<strong>Stowarzyszenie non-profit</strong>
+				</li>
+				<li>
+					<span>Siedziba</span>
+					<strong>Olkusz</strong>
+				</li>
+				<li>
+					<span>KRS</span>
+					<strong>0000833795</strong>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap">
+			<div class="section-head">
+				<h2>Imprezy strzeleckie dla firm</h2>
+				<p>
+					Integracja, która nie kończy się na pizzii i quizie.
+					Broń, instruktorzy, strzelnica — rachunek bez magicznych mnożników.
+				</p>
+			</div>
+			<div class="btn-row">
+				<a class="btn btn-primary" href="/imprezy-firmowe">Zobacz ofertę</a>
+				<a class="btn btn-ghost" href="/kontakt">Napisz do nas</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap prose">
+			<div class="section-head">
+				<h2>Niebawem: więcej niż proch</h2>
+				<p>
+					Rozszerzamy działalność o inne sporty — w tym <strong>wędkarstwo</strong>
+					i <strong>turystykę</strong>. Na razie strzelamy. Potem może też będziemy
+					łowić i zwiedzać. Termin nie znany, a kolejność może się zmienić - bo życie.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<Footer slot="footer" />
+</BaseLayout>

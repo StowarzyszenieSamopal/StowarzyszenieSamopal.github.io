@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+	title="O nas"
+	description="Kim jesteśmy: Stowarzyszenie Samopał (Olkusz) — non-profit, strzelectwo po kosztach, treningi, imprezy firmowe. KRS 0000833795."
+>
+	<Header slot="header" />
+
+	<section class="hero">
+		<div class="wrap">
+			<p class="eyebrow">O stowarzyszeniu</p>
+			<h1>Samopał — pierwsze takie, które pozwoli Ci strzelać taniej</h1>
+			<p class="lede">
+				Ułatwiamy dostęp do broni (legalnie, spokojnie, bez bicia piany).
+				Szkolenia, treningi, imprezy firmowe. Zdekomercjalilazowułujemy hobby,
+				bo nas na to stać - emocjonalnie.
+			</p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap split split-2">
+			<div class="prose">
+				<h2>Co robimy</h2>
+				<p>
+					<strong>Treningi i szkolenia</strong> — teoria, praktyka, prowadzenie
+					za rękę przez gąszcz przepisów. Pierwsza pomoc, jak zdać egazmin i takie tam.
+				</p>
+				<!--<p>
+					<strong>Dopłaty do zawodów</strong> — żeby sport nie był tylko dla
+					tych, których stać na zabawki.
+				</p>-->
+				<p>
+					<strong>Imprezy dla firm</strong> — odpłatna działalność pożytku
+					publicznego. Prezes płaci, zespół strzela, wszyscy wychodzą zadowoleni
+					(i zaskoczeni fakturą).
+				</p>
+				<p>
+					<strong>Marzenie o własnej strzelnicy</strong> — wciąż żywe. Jak
+					dorośniemy i siądzie nam z lokalizacją i planety w linji się ułożą i ..., będzie bajka.
+					Tak tanio, że problemem będzie dostępność terminów.<br>
+					Na razie w okolicy strzelnicą są zamykane - smuteczek :(
+				</p>
+			</div>
+			<ul class="stat-list">
+				<li>
+					<span>Nazwa</span>
+					<strong>Stowarzyszenie Samopał</strong>
+				</li>
+				<li>
+					<span>KRS</span>
+					<strong>0000833795</strong>
+				</li>
+				<li>
+					<span>NIP</span>
+					<strong>6372209768</strong>
+				</li>
+				<li>
+					<span>REGON</span>
+					<strong>385815123</strong>
+				</li>
+				<li>
+					<span>Konto</span>
+					<strong>56 1870 1045 2078 1072 5408 0001</strong>
+				</li>
+				<li>
+					<span>Siedziba</span>
+					<strong>Olkusz</strong>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap prose">
+			<h2>Rozszerzenie działalności</h2>
+			<p>
+				Niebawem — inne sporty, <strong>wędkarstwo</strong>, <strong>turystyka</strong>, a może nawet <strong>drony</strong> i <strong>ping-pong</strong>.
+				Statutowo i tak lubimy kulturę fizyczną, więc to nie jest zdrada strzelectwa.
+				To ewolucja. Albo przynajmniej jej zapowiedź.
+			</p>
+			<p>
+				Jesteśmy otwarci na pomysły. Piszcie —
+				<a href="/kontakt">kontakt</a>. <br>
+				Albo wrzućcie <a href="/darowizny">darowiznę</a>, bo non-profit bez kasy to tylko
+				ładna nazwa w KRS.
+			</p>
+			<p>
+				<a href="/STATUT.pdf">Pobierz statut (PDF)</a>
+			</p>
+		</div>
+	</section>
+
+	<Footer slot="footer" />
+</BaseLayout>

@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+	title="Darowizny i 1,5% PIT"
+	description="Wesprzyj Stowarzyszenie Samopał: darowizna na cele statutowe, 1,5% PIT przez FSMM, darowizny rzeczowe. KRS 0000833795."
+>
+	<Header slot="header" />
+
+	<section class="hero">
+		<div class="wrap">
+			<p class="eyebrow">Wesprzyj</p>
+			<h1>Darowizny. Bez nich jesteśmy ładnym wpisem w&nbsp;KRS.</h1>
+			<p class="lede">
+				Samopał istnieje dzięki darowiznom. Jesteśmy non-profit —
+				nie możemy „zarabiać” w sensie, który lubi fiskus i kapitalizm.
+				Możemy za to przyjąć Waszą kasę i wydać ją na tarcze, wynajem
+				strzelnic i inne poważne rzeczy.
+			</p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap split split-2">
+			<div class="prose">
+				<h2>Jak wpłacić darowiznę</h2>
+				<p>
+					Najlepiej zwykły przelew. Urzędy Skarbowe lubią papierowy ślad,
+					a my lubimy, gdy księgowy nie wpada w szał.
+				</p>
+				<div class="transfer-box">
+					<dl>
+						<dt>Nazwa odbiorcy</dt>
+						<dd>Samopał</dd>
+						<dt>Numer konta</dt>
+						<dd>56 1870 1045 2078 1072 5408 0001</dd>
+						<dt>Tytuł przelewu</dt>
+						<dd>Darowizna na cele statutowe</dd>
+					</dl>
+					<p class="warn">
+						Pilnujcie tytułu przelewu. Jeśli go pomylisz, księgowy będzie musiał
+						zwracać kasę. Nasz księgowy nie ma poczucia humoru, ale za to ma broń. Nie wkurwiamy księgowego. 
+					</p>
+				</div>
+			</div>
+			<div class="prose">
+				<h2>1,5% podatku (PIT)</h2>
+				<p>
+					Od końca 2025 współpracujemy z Fundacją Studencką Młodzi Młodym (FSMM).
+					Oni zbierają 1,5% z PIT-ów i — po małej prowizji — przekazują na Samopał.
+				</p>
+				<ul class="stat-list">
+					<li>
+						<span>KRS fundacji (FSMM)</span>
+						<strong>0000270261</strong>
+					</li>
+					<li>
+						<span>Cel szczegółowy</span>
+						<strong>SAMOPAŁ 33521</strong>
+					</li>
+				</ul>
+				<p>
+					W zeznaniu wskazujesz FSMM + cel szczegółowy jak wyżej.
+					Na podatki.gov.pl i na papierowym PIT-37 — te same dane.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap split split-2">
+			<div class="prose">
+				<h2>Odliczenie od podatku</h2>
+				<p>
+					Wpłacasz 100 zł — Samopał dostaje 100 zł. Twój dochód do opodatkowania
+					zmniejszasz o te 100 zł. Nie płacisz od nich podatku (zwykle 12%,
+					czasem więcej). To nie jest magia, to ustawa. Magia byłaby, gdyby
+					urząd sam przypominał o darowiźnie.
+				</p>
+			</div>
+			<div class="prose">
+				<h2>Na co idzie kasa</h2>
+				<ul>
+					<li>Tarcze, olej, środki czyszczące</li>
+					<li>Wynajem strzelnic</li>
+					<li>Naprawy (magazynki mają prawo umrzeć)</li>
+					<li>Sprzęt i ulepszenia, które ułatwiają treningi</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap prose">
+			<h2>Darowizny rzeczowe</h2>
+			<p>
+				Więcej papierologii, więcej frajdy — bo takie rzeczy często idą
+				do rozstrzelania. Trzeba umowy darowizny i ustalenia wartości rynkowej.
+				Chcesz coś rozstrzelać w szczytnym celu? <a href="/kontakt">Pisz</a>.
+			</p>
+			<div class="btn-row">
+				<a class="btn btn-primary" href="/kontakt">Pytania o darowizny</a>
+				<a class="btn btn-ghost" href="/o-nas">O stowarzyszeniu</a>
+			</div>
+		</div>
+	</section>
+
+	<Footer slot="footer" />
+</BaseLayout>

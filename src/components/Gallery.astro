@@ -1,0 +1,34 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+const abs = path.join(process.cwd(), 'public/gallery');
+let images: string[] = [];
+
+if (fs.existsSync(abs)) {
+	images = fs
+		.readdirSync(abs)
+		.filter((name) => /\.(jpe?g|png|webp|gif)$/i.test(name))
+		.sort((a, b) => a.localeCompare(b, 'pl'))
+		.map((name) => `/gallery/${name}`);
+}
+---
+
+<div class="gallery" aria-label="Galeria">
+	{
+		images.length === 0 ? (
+			<div class="gallery-empty">
+				<p>
+					Tu będą zdjęcia — jak ktoś je zrobi i nie zgubi karty pamięci.
+					Na razie pusto, ale z klasą.
+				</p>
+			</div>
+		) : (
+			images.map((src) => (
+				<figure>
+					<img src={src} alt="Impreza Samopał" loading="lazy" />
+				</figure>
+			))
+		)
+	}
+</div>

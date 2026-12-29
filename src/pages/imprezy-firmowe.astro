@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Gallery from '../components/Gallery.astro';
+---
+
+<BaseLayout
+	title="Imprezy firmowe"
+	description="Imprezy strzeleckie dla firm z Samopałem: integracja na strzelnicy, instruktorzy, broń — Olkusz, Kraków i okolice. Non-profit, rachunek po kosztach."
+>
+	<Header slot="header" />
+
+	<section class="hero">
+		<div class="wrap">
+			<p class="eyebrow">Dla firm</p>
+			<h1>Impreza strzelecka zamiast kolejnego team-buildingu o&nbsp;zaufaniu</h1>
+			<p class="lede">
+				Organizujemy strzelania dla zespołów. To nie jest tanie jak chipsy,
+				ale za to nie do końca wygląda jak katalogowy „event pakiet premium”.
+				Non-profit: płacicie za strzelnicę, amunicję i sensowną organizację —
+				nie za logo na banerze.
+			</p>
+			<div class="btn-row">
+				<a class="btn btn-primary" href="/kontakt">Zapytaj o termin</a>
+				<a class="btn btn-ghost" href="mailto:kontakt@samopal.pl?subject=Impreza%20firmowa">Napisz maila</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap split split-2">
+			<div class="prose">
+				<h2>Jak to wygląda</h2>
+				<p>
+					Umawiamy termin, dobieramy strzelnicę, tłumaczymy zasady bezpieczeństwa
+					(te ważne, nie te o maseczkach z 2020). Instruktaż, strzelanie,
+					opcjonalnie rozstrzelanie starego tostera — jeśli strzelnica pozwala
+					i posprzątacie po sobie.
+				</p>
+				<p>
+					Mamy za sobą takie eventy. Ludzie wychodzą zadowoleni.
+					Prezes, gdy zobaczy rachunek, rozgląda się za ukrytą kamerą —
+					magia działalności pożytku publicznego.
+				</p>
+				<ul>
+					<li>Dla małych i średnich zespołów (i większych, jak damy radę)</li>
+					<li>Lokalizacje: Sławków, Jaworzno, Maków, czasem Kraków</li>
+					<li>Wejście na strzelnicę zwykle ok. 30–60 zł / osobę + amunicja po cenach sklepowych</li>
+					<li>Bez alkoholu przed i w trakcie — mamy alkomat.</li>
+				</ul>
+			</div>
+			<div class="prose">
+				<h2>Dla kogo</h2>
+				<p>
+					Firmy, które chcą integracji z adrenaliną, a nie z PowerPointem.
+					Działy, które przeżyły już escape room. HR, które szuka czegoś,
+					o czym ludzie będą mówić w kuchni dłużej niż dwa dni.
+				</p>
+				<h3>Zasady w skrócie</h3>
+				<ul>
+					<li>Decyduje kolejność zgłoszeń — miejsc bywa mało</li>
+					<li>Spóźnialscy strzelają mniej (fizyka czasu)</li>
+					<li>„Ja tylko popatrzę” nie działa — bo płacimy za każdego, kto wchodzi</li>
+					<li>Deszcz i zimno nie odwołują — łupiemy w deszczu</li>
+				</ul>
+				<div class="note">
+					<p>
+						Działamy w ramach odpłatnej działalności pożytku publicznego.
+						Środki idą na cele statutowe, nie na dywidendę dla wyobrażonych inwestorów.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap">
+			<div class="section-head">
+				<h2>Galeria</h2>
+				<p>Dowody rzeczowe z imprez. Na razie — art instalacji „pustka”.</p>
+			</div>
+			<Gallery />
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap">
+			<div class="section-head">
+				<h2>Chcecie strzelać?</h2>
+				<p>Napiszcie — ustalimy termin, miejsce i ile naboi przetrwa budżet.</p>
+			</div>
+			<div class="btn-row">
+				<a class="btn btn-primary" href="/kontakt">Kontakt</a>
+				<a class="btn btn-ghost" href="/darowizny">Albo darowizna (też działa)</a>
+			</div>
+		</div>
+	</section>
+
+	<Footer slot="footer" />
+</BaseLayout>

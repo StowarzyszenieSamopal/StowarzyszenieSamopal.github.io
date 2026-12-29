@@ -1,0 +1,66 @@
+---
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const links = [
+	{ href: '/o-nas', label: 'O nas' },
+	{ href: '/imprezy-firmowe', label: 'Imprezy firmowe' },
+	{ href: '/darowizny', label: 'Darowizny' },
+	{ href: '/kontakt', label: 'Kontakt', cta: true },
+];
+
+function isCurrent(href: string) {
+	if (href === '/') return pathname === '/';
+	return pathname === href || pathname.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header" id="site-header">
+	<div class="wrap header-inner">
+		<a class="logo-link" href="/">
+			<img src="/logo.png" alt="" width="44" height="44" />
+			<span class="brand-word">Samopał</span>
+		</a>
+		<button
+			class="nav-toggle"
+			type="button"
+			aria-expanded="false"
+			aria-controls="site-nav"
+			id="nav-toggle"
+		>
+			Menu
+		</button>
+		<nav class="site-nav" id="site-nav" aria-label="Główne">
+			{
+				links.map((link) => (
+					<a
+						href={link.href}
+						class={link.cta ? 'nav-cta' : undefined}
+						aria-current={isCurrent(link.href) ? 'page' : undefined}
+					>
+						{link.label}
+					</a>
+				))
+			}
+		</nav>
+	</div>
+</header>
+
+<script>
+	const header = document.getElementById('site-header');
+	const toggle = document.getElementById('nav-toggle');
+	const nav = document.getElementById('site-nav');
+
+	toggle?.addEventListener('click', () => {
+		const open = header?.classList.toggle('is-open') ?? false;
+		toggle.setAttribute('aria-expanded', String(open));
+		toggle.textContent = open ? 'Zamknij' : 'Menu';
+	});
+
+	nav?.querySelectorAll('a').forEach((link) => {
+		link.addEventListener('click', () => {
+			header?.classList.remove('is-open');
+			toggle?.setAttribute('aria-expanded', 'false');
+			if (toggle) toggle.textContent = 'Menu';
+		});
+	});
+</script>

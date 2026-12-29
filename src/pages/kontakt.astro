@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+	title="Kontakt"
+	description="Kontakt ze Stowarzyszeniem Samopał: e-mail kontakt@samopal.pl, Telegram, Messenger. Imprezy firmowe, darowizny, treningi — Olkusz."
+>
+	<Header slot="header" />
+
+	<section class="hero">
+		<div class="wrap">
+			<p class="eyebrow">Kontakt</p>
+			<h1>Napisz. Odpisujemy — zwykle szybciej niż urząd.</h1>
+			<p class="lede">
+				Impreza firmowa, darowizna, pytanie „czy mogę przyjść tylko popatrzeć”
+				(spoiler: nie). Wybierz kanał. FB/Messenger to zło, ale jeśli musisz…
+			</p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap split split-2">
+			<ul class="contact-list">
+				<li>
+					<a href="mailto:kontakt@samopal.pl?subject=Siemanko!">
+						E-mail
+						<span>kontakt@samopal.pl</span>
+					</a>
+				</li>
+				<li>
+					<a href="https://t.me/Strzelectwo_w_Olkuszu" rel="noopener noreferrer" target="_blank">
+						Telegram — grupa
+						<span>Strzelectwo w Olkuszu i okolicach (miejsce gdzie możesz pisać)</span>
+					</a>
+				</li>
+				<li>
+					<a href="https://t.me/StowarzyszenieSamopal" rel="noopener noreferrer" target="_blank">
+						Telegram — kanał ogłoszeń
+						<span>Samopałowe nowinki — bez spamu zwrotnego (tu tylko czytasz)</span>
+					</a>
+				</li>
+				<li>
+					<a href="https://m.me/StowarzyszenieSamopal" rel="noopener noreferrer" target="_blank">
+						Messenger
+						<span>m.me/StowarzyszenieSamopal</span>
+					</a>
+				</li>
+			</ul>
+			<div class="prose">
+				<h2>Formularz</h2>
+				<p>
+					Jeśli bardzo chcesz — wyślij wiadomość stąd. Staramy się odpisywać na
+					bieżąco. Albo od razu:
+					<a href="mailto:kontakt@samopal.pl?subject=Samopa%C5%82">kontakt@samopal.pl</a>.
+				</p>
+				<form
+					class="contact-form"
+					method="post"
+					action="https://formspree.io/kontakt@samopal.pl"
+				>
+					<div class="contact-form-row">
+						<label class="sr-only" for="contact-name">Nick</label>
+						<input
+							id="contact-name"
+							type="text"
+							name="name"
+							placeholder="Nick"
+							autocomplete="nickname"
+							required
+						/>
+						<label class="sr-only" for="contact-email">Email</label>
+						<input
+							id="contact-email"
+							type="email"
+							name="email"
+							placeholder="Email, na który odpowiemy"
+							autocomplete="email"
+							required
+						/>
+					</div>
+					<label class="sr-only" for="contact-message">Treść</label>
+					<textarea
+						id="contact-message"
+						name="message"
+						placeholder="Treść..."
+						rows="6"
+						required
+					></textarea>
+					<button class="btn btn-primary" type="submit">Ognia !</button>
+				</form>
+				<div class="note" style="margin-top: 1.5rem;">
+					<p>
+						Dane stowarzyszenia: KRS 0000833795, NIP 6372209768, REGON 385815123,
+						Olkusz. Statut: <a href="/STATUT.pdf">PDF</a> ·
+						<a href="/rodo">RODO</a>.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<Footer slot="footer" />
+</BaseLayout>
